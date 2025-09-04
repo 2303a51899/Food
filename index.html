@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Burger Builder 🍔</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff8f0;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      color: #d35400;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      background-color: #f39c12;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e67e22;
+    }
+    #output {
+      margin-top: 30px;
+      font-size: 18px;
+      background-color: #fefefe;
+      border: 2px dashed #ccc;
+      padding: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🍔 Burger Builder Demo</h1>
+  <p>Click to add ingredients step by step:</p>
+
+  <button onclick="addIngredient('bun')">Add Bun 🥯</button>
+  <button onclick="addIngredient('patty')">Add Patty 🥩</button>
+  <button onclick="addIngredient('cheese')">Add Cheese 🧀</button>
+  <button onclick="addIngredient('lettuce')">Add Lettuce 🥬</button>
+  <button onclick="finishBurger()">Finish Burger ✅</button>
+
+  <div id="output">
+    <strong>Your Final Burger:</strong><br>
+    <span id="burgerDisplay">🍔 (Empty)</span>
+  </div>
+
+  <script>
+    const ingredients = {
+      bun: false,
+      patty: false,
+      cheese: false,
+      lettuce: false
+    };
+
+    function addIngredient(type) {
+      ingredients[type] = true;
+      alert(`Adding ${type.charAt(0).toUpperCase() + type.slice(1)}...`);
+    }
+
+    function finishBurger() {
+      let burger = '';
+      if (ingredients.bun) burger += '🥯 Bun<br>';
+      if (ingredients.patty) burger += '🥩 Patty<br>';
+      if (ingredients.cheese) burger += '🧀 Cheese<br>';
+      if (ingredients.lettuce) burger += '🥬 Lettuce<br>';
+      if (burger === '') burger = '🍔 (Empty)';
+      document.getElementById('burgerDisplay').innerHTML = burger + '<br>✅ Burger Ready to Serve!';
+    }
+  </script>
+
+</body>
+</html>
